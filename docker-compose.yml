@@ -1,0 +1,130 @@
+x-common-config: &common
+  build: .
+  restart: unless-stopped
+  networks:
+    - load-test-net
+
+services:
+  ddos-01:
+    <<: *common
+    container_name: load-tester-01
+    profiles: ["light", "medium", "aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=15
+      - INSTANCE_ID=01
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.01
+
+  ddos-02:
+    <<: *common
+    container_name: load-tester-02
+    profiles: ["medium", "aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=12
+      - INSTANCE_ID=02
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.02
+
+  ddos-03:
+    <<: *common
+    container_name: load-tester-03
+    profiles: ["medium", "aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=20
+      - INSTANCE_ID=03
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.01
+
+  ddos-04:
+    <<: *common
+    container_name: load-tester-04
+    profiles: ["medium", "aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=10
+      - INSTANCE_ID=04
+      - INTERVAL_MIN=0.01
+      - INTERVAL_MAX=0.05
+
+  ddos-05:
+    <<: *common
+    container_name: load-tester-05
+    profiles: ["medium", "aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=25
+      - INSTANCE_ID=05
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.005
+
+  ddos-06:
+    <<: *common
+    container_name: load-tester-06
+    profiles: ["aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=18
+      - INSTANCE_ID=06
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.03
+
+  ddos-07:
+    <<: *common
+    container_name: load-tester-07
+    profiles: ["aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=22
+      - INSTANCE_ID=07
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.01
+
+  ddos-08:
+    <<: *common
+    container_name: load-tester-08
+    profiles: ["aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=14
+      - INSTANCE_ID=08
+      - INTERVAL_MIN=0.02
+      - INTERVAL_MAX=0.08
+
+  ddos-09:
+    <<: *common
+    container_name: load-tester-09
+    profiles: ["aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=30
+      - INSTANCE_ID=09
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.01
+
+  ddos-10:
+    <<: *common
+    container_name: load-tester-10
+    profiles: ["aggressive"]
+    environment:
+      - TARGET_URL=https://reclutamiento.isfodosu.edu.do
+      - TOTAL_REQUESTS=50000
+      - THREADS=16
+      - INSTANCE_ID=10
+      - INTERVAL_MIN=0
+      - INTERVAL_MAX=0.02
+
+networks:
+  load-test-net:
+    driver: bridge

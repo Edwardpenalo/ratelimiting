@@ -1,0 +1,24 @@
+# Perfiles de prueba predefinidos
+# Usar con: docker compose --profile <nombre> up -d --build
+
+profiles:
+  light:
+    description: "Smoke test - verifica conectividad básica"
+    instances: 2
+    threads: 5
+    requests: 10000
+    interval: [0, 0.1]
+
+  medium:
+    description: "Prueba moderada - evalúa rate limiting"
+    instances: 5
+    threads: 10
+    requests: 50000
+    interval: [0, 0.05]
+
+  aggressive:
+    description: "Prueba de stress completa"
+    instances: 10
+    threads: [10, 15, 20, 25, 30]
+    requests: 50000
+    interval: [0, 0.01]
