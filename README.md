@@ -39,7 +39,7 @@ Herramienta Dockerizada para realizar pruebas de carga distribuidas y evaluar me
 ## Instalación
 
 ```bash
-git clone <tu-repo-url>
+git clone https://github.com/Edwardpenalo/ratelimiting.git
 cd load-tester
 ```
 
@@ -47,11 +47,17 @@ cd load-tester
 
 ### Personalizar objetivo
 
-Edita `docker-compose.yml` y cambia `TARGET_URL`:
+Define un objetivo desde la variable de entorno `TARGET_URL` o `URL_OBJETIVO`:
+
+```bash
+export TARGET_URL=https://tu-objetivo.com
+```
+
+O en Docker Compose:
 
 ```yaml
 environment:
-  - TARGET_URL=https://tu-objetivo.com
+  - TARGET_URL=${TARGET_URL:-https://example.com}
 ```
 
 ### Ejecutar pruebas
@@ -82,7 +88,7 @@ docker compose up ddos-01 --build
 
 | Variable         | Descripción                     | Default                                           |
 |------------------|---------------------------------|---------------------------------------------------|
-| `TARGET_URL`     | URL objetivo                    | `https://reclutamiento.isfodosu.edu.do`           |
+| `TARGET_URL`     | URL objetivo                    | `https://example.com`                              |
 | `TOTAL_REQUESTS` | Peticiones por instancia        | `50000`                                           |
 | `THREADS`        | Hilos concurrentes              | `15`                                              |
 | `INTERVAL_MIN`   | Intervalo mínimo entre requests | `0` (segundos)                                    |
